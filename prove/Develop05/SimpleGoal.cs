@@ -1,27 +1,28 @@
 using System;
 
-public class SimpleGoal : Goal {
-
-
-    public SimpleGoal (string goalType) {
-        _goalType = goalType;
+public class SimpleGoal : GoalBase
+{
+    private bool _isCompleted = false;
+    public override int RecordEvent()
+    {
+        _isCompleted = true;
+        return _points;
     }
 
-    public override void SetGoalInfo()
+    public override bool IsComplete()
     {
-        Console.WriteLine(_nameQuestion);
-        _goalName = Console.ReadLine();
+        return _isCompleted;
+    }
 
-        Console.WriteLine("");
-        Console.WriteLine(_descriptionQuestion);
-        _description = Console.ReadLine();
+    public override string GetStringRepresentation()
+    {
+        return $"SimpleGoal,{_goalName},{_description},{_points},{_isCompleted}";
+    }
 
-        Console.WriteLine("");
-        Console.WriteLine(_pointsQuestion);
-        string pointsString  = Console.ReadLine();
-        _points = int.Parse(pointsString);
-
-        _isCompleted = false;
+    public override void LoadFromParts(string[] parts)
+    {
+        base.LoadFromParts(parts);              // nome, descrição, pontos
+        _isCompleted = bool.Parse(parts[4]);    // o que é só do Simple
     }
 
 }

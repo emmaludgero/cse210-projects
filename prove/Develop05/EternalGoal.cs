@@ -1,23 +1,35 @@
 using System;
 
-public class EternalGoal : Goal {
-
-    public EternalGoal(string goalType){
-        _goalType = goalType;
+public class EternalGoal : GoalBase
+{
+    private int _timesCompleted = 0;
+    public override int RecordEvent()
+    {
+        _timesCompleted++;   // count this time
+        return _points;
     }
 
-    public override void SetGoalInfo()
+    public override bool IsComplete()
     {
-        Console.WriteLine(_nameQuestion);
-        _goalName = Console.ReadLine();
+        return false;
+    }
 
-        Console.WriteLine("");
-        Console.WriteLine(_descriptionQuestion);
-        _description = Console.ReadLine();
+    public override string GetStringRepresentation()
+    {
+        return $"EternalGoal,{_goalName},{_description},{_points},{_timesCompleted}";
+    }
+    public override string GetDetailsString()
+    {
+        return base.GetDetailsString() + $" -- Completed {_timesCompleted} times";
+    }
+    public override void LoadFromParts(string[] parts)
+    {
+        base.LoadFromParts(parts);
 
-        Console.WriteLine("");
-        Console.WriteLine(_pointsQuestion);
-        string pointsString  = Console.ReadLine();
-        _points = int.Parse(pointsString);
+        // Files saved before this change don't have the count, so check first
+        if (parts.Length > 4)
+        {
+            _timesCompleted = int.Parse(parts[4]);
+        }
     }
 }
