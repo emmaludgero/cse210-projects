@@ -1,14 +1,13 @@
 using System;
 
-public class Specific : Goal{
+public class Specific : Characteristic {
 
-    public Specific (string description, List<string> questionList) : base (description, questionList) {}
+    public Specific (string description, List<string> questions) : base (description, questions) {}
 
     public override void CreateCharacteristic()
     {
-        Console.Write($"S -> {_description}");
+        Console.WriteLine($"S -> {_description}");
         Console.WriteLine("\r\n");
-        DisplayQuestions();
-        
+        AskQuestions();
     }
-}  
+}
